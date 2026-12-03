@@ -8,7 +8,7 @@ import { showAnswerModal, submitGuess } from "./interactions/quiz.js";
 import { registerLyrics } from "./lyrics/live.js";
 import { UserError } from "./player/guard.js";
 import { registerLifecycle } from "./player/lifecycle.js";
-import { restorePlayers, savePlayers } from "./player/persist.js";
+import { restorePlayers, resyncPlayers, savePlayers } from "./player/persist.js";
 import { registerSleep } from "./player/sleep.js";
 import { handlePrefix, PREFIX } from "./prefix/message.js";
 import { registerRadio } from "./radio/feedback.js";
@@ -41,9 +41,14 @@ client.on(Events.Raw, (d) => lavalink.sendRawData(d));
 client.on(Events.InteractionCreate, (i) => route(i).catch((err) => reportError(i, err).catch(console.error)));
 client.on(Events.MessageCreate, (m) => void handlePrefix(m));
 
-lavalink.nodeManager.on("connect", (node) => console.log(`Lavalink node ${node.id} connected`));
+let restored = false;
+lavalink.nodeManager.on("connect", (node) => {
+  console.log(`Lavalink node ${node.id} connected`);
+  const sync = restored ? resyncPlayers(node) : restorePlayers();
+  restored = true;
+  void sync.catch(console.error);
+});
 lavalink.nodeManager.on("error", (node, err) => console.error(`Lavalink node ${node.id} error`, err));
-lavalink.nodeManager.once("connect", () => void restorePlayers().catch(console.error));
 
 client.once(Events.ClientReady, async (ready) => {
   await lavalink.init({ id: ready.user.id, username: ready.user.username });

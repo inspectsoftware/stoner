@@ -1,5 +1,5 @@
 import { and, eq, isNotNull } from "drizzle-orm";
-import type { RepeatMode } from "lavalink-client";
+import type { LavalinkNode, RepeatMode } from "lavalink-client";
 import { lavalink } from "../client.js";
 import { db, getGuildSettings, redis } from "../db/index.js";
 import { guildSettings } from "../db/schema.js";
@@ -64,6 +64,30 @@ async function restoreOne(saved: SavedPlayer) {
   if (saved.radio) player.setData("radio", saved.radio);
   if (player.queue.current) {
     await player.play({ clientTrack: player.queue.current, position: saved.position, paused: saved.paused });
+  }
+}
+
+export async function resyncPlayers(node: LavalinkNode) {
+  for (const player of lavalink.players.values()) {
+    const { token, endpoint, sessionId, channelId } = player.voice;
+    if (player.node.id !== node.id || !token || !endpoint || !sessionId) continue;
+    const current = player.queue.current;
+    await node
+      .updatePlayer({
+        guildId: player.guildId,
+        noReplace: false,
+        playerOptions: {
+          voice: { token, endpoint, sessionId, channelId },
+          ...(current?.encoded && {
+            track: { encoded: current.encoded, userData: current.userData },
+            position: player.position,
+            volume: player.lavalinkVolume,
+            paused: player.paused,
+          }),
+        },
+      })
+      .then(() => player.filterManager.applyPlayerFilters())
+      .catch((err) => console.error(`resync ${player.guildId} failed`, err));
   }
 }
 
