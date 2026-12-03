@@ -56,6 +56,10 @@ plugins:
     oauth:
       enabled: ${YOUTUBE_OAUTH_ENABLED:false}
       refreshToken: "${YOUTUBE_REFRESH_TOKEN:}"
+    remoteCipher:
+      url: "${YT_CIPHER_URL:http://yt-cipher:8001}"
+      password: "${LAVALINK_PASSWORD}"
+      userAgent: "stoner"
   lavalyrics:
     sources:
       - spotify

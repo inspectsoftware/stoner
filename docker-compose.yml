@@ -22,6 +22,15 @@ services:
     volumes:
       - ./lavalink/application.yml:/opt/Lavalink/application.yml:ro
       - ./lavalink/plugins:/opt/Lavalink/plugins
+    depends_on:
+      - yt-cipher
+
+  yt-cipher:
+    image: ghcr.io/kikkia/yt-cipher:master
+    restart: unless-stopped
+    environment:
+      API_TOKEN: ${LAVALINK_PASSWORD}
+      OVERRIDE_PLAYER_VARIANT: IAS
 
   postgres:
     image: postgres:16-alpine
