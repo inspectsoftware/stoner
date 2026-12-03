@@ -2,7 +2,7 @@ import { EmbedBuilder, MessageFlags, type ButtonInteraction } from "discord.js";
 import type { Player } from "lavalink-client";
 import { requestSkip } from "../player/actions.js";
 import { controlFor, currentTrackOf, playerFor } from "../player/guard.js";
-import { card, NEXT_LOOP } from "../player/nowPlaying.js";
+import { card, MAX_VOLUME, NEXT_LOOP, VOLUME_STEP } from "../player/nowPlaying.js";
 import { radioOf } from "../radio/radio.js";
 import { firstVote, recordSignal } from "../radio/store.js";
 
@@ -41,6 +41,12 @@ export async function handleCardButton(i: ButtonInteraction<"cached">) {
     case "np:shuffle":
       await player.queue.shuffle();
       break;
+    case "np:voldown":
+    case "np:volup": {
+      const step = i.customId === "np:volup" ? VOLUME_STEP : -VOLUME_STEP;
+      await player.setVolume(Math.min(MAX_VOLUME, Math.max(0, player.volume + step)));
+      break;
+    }
     case "np:stop":
       player.deleteData("npMessage");
       await i.update({ embeds: [new EmbedBuilder().setDescription(`Stopped by ${i.user}.`)], components: [] });

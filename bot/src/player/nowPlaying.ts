@@ -6,6 +6,8 @@ import { formatMs, progressBar } from "../util/time.js";
 import { activeEffects, eqLabelOf } from "./filters.js";
 
 export const NEXT_LOOP: Record<RepeatMode, RepeatMode> = { off: "track", track: "queue", queue: "off" };
+export const MAX_VOLUME = 150;
+export const VOLUME_STEP = 10;
 
 const button = (id: string, emoji: string, style = ButtonStyle.Secondary) =>
   new ButtonBuilder().setCustomId(id).setEmoji(emoji).setStyle(style);
@@ -52,6 +54,8 @@ export function card(player: Player) {
   const feedback = new ActionRowBuilder<ButtonBuilder>().addComponents(
     button("np:like", "👍"),
     button("np:dislike", "👎"),
+    button("np:voldown", "🔉").setDisabled(player.volume <= 0),
+    button("np:volup", "🔊").setDisabled(player.volume >= MAX_VOLUME),
   );
   return { embeds: [embed], components: [row, feedback] };
 }

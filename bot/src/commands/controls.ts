@@ -2,7 +2,7 @@ import { EmbedBuilder, MessageFlags } from "discord.js";
 import type { RepeatMode } from "lavalink-client";
 import { requestSkip } from "../player/actions.js";
 import { controlFor, currentTrackOf, playerFor, UserError } from "../player/guard.js";
-import { postCard, refreshCard } from "../player/nowPlaying.js";
+import { MAX_VOLUME, postCard, refreshCard } from "../player/nowPlaying.js";
 import { formatMs, parseTime } from "../util/time.js";
 import { slash, type Command } from "./types.js";
 
@@ -66,7 +66,7 @@ export const seek: Command = {
 
 export const volume: Command = {
   data: slash("volume", "Set the volume").addIntegerOption((o) =>
-    o.setName("percent").setDescription("0 to 150").setMinValue(0).setMaxValue(150).setRequired(true),
+    o.setName("percent").setDescription(`0 to ${MAX_VOLUME}`).setMinValue(0).setMaxValue(MAX_VOLUME).setRequired(true),
   ),
   async run(i) {
     const player = await controlFor(i);
