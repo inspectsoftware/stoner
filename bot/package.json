@@ -2,7 +2,12 @@
   "name": "stoner-bot",
   "version": "0.1.0",
   "private": true,
+  "description": "Free, open-source Discord music bot on Lavalink v4",
   "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/inspectsoftware/stoner.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=22"
