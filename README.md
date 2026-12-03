@@ -45,7 +45,9 @@ Every command also works with the `.s` prefix: `.s play <song or link>`, `.s vol
 | Fun | `/quiz start [rounds] [genre] [playlist]`, `/quiz stop`, `/quiz leaderboard`, `/sleep in/after-track/cancel` |
 | Server | `/settings dj-role`, `/settings voteskip`, `/settings show`, `/247` (all need Manage Server) |
 
-The now-playing card has pause, skip, loop, shuffle and stop buttons, plus 👍 / 👎. Queues and radio survive a bot restart.
+The now-playing card has pause, skip, loop, shuffle and stop buttons, volume down/up, plus 👍 / 👎. Queues and radio survive a bot restart.
+
+When the last person leaves the bot's voice channel, it says so and leaves. With `/247` on it says it is staying instead. It also leaves a channel that has had nobody in it for a minute, and leaves 3 minutes after the queue ends.
 
 ## DJ role and vote skip
 

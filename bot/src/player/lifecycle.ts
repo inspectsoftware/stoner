@@ -37,6 +37,16 @@ async function notify(player: Player, content: string) {
   if (channel?.isSendable()) await channel.send(content).catch(() => {});
 }
 
+async function channelEmptied(player: Player, channelId: string) {
+  cancelLeave(player.guildId);
+  if (player.getData("stay247")) {
+    await notify(player, `Everyone left <#${channelId}>. 24/7 mode is on, so I'll stay here.`);
+    return;
+  }
+  await notify(player, `Everyone left <#${channelId}>, so I left too.`);
+  await player.destroy("Empty");
+}
+
 export function registerLifecycle() {
   lavalink.on("trackStart", async (player, track) => {
     cancelLeave(player.guildId);
@@ -77,10 +87,11 @@ export function registerLifecycle() {
 
   client.on("voiceStateUpdate", (before, after) => {
     const player = lavalink.getPlayer(after.guild.id);
-    if (!player) return;
-    if (before.channelId === player.voiceChannelId || after.channelId === player.voiceChannelId) {
-      scheduleLeave(player, ALONE_LEAVE_MS);
-    }
+    const channelId = player?.voiceChannelId;
+    if (!player || !channelId) return;
+    const humanLeft = !after.member?.user.bot && before.channelId === channelId && after.channelId !== channelId;
+    if (humanLeft && !player.getData("quiz") && listenerCount(player) === 0) return void channelEmptied(player, channelId);
+    if (before.channelId === channelId || after.channelId === channelId) scheduleLeave(player, ALONE_LEAVE_MS);
   });
 
   setInterval(() => {
