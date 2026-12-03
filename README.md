@@ -24,12 +24,12 @@ YouTube, YouTube Music and SoundCloud work out of the box. Apple Music works too
 
 | Source | `.env` keys | Where to get them |
 | --- | --- | --- |
-| Spotify | `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_SP_DC` (optional) | Create an app at [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard). `sp_dc` is a cookie from open.spotify.com (DevTools → Application → Cookies); it is only needed for lyrics. |
+| Spotify | `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_SP_DC` (optional) | Optional. Create an app at [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard); Spotify only serves its API when the app owner has Premium. `sp_dc` is a cookie from open.spotify.com (DevTools → Application → Cookies); it is only needed for lyrics. |
 | Deezer | `DEEZER_ARL`, `DEEZER_MASTER_KEY` | `arl` is a cookie from deezer.com after you log in. The master decryption key is not published by Deezer; see the [LavaSrc README](https://github.com/topi314/LavaSrc#deezer). |
 | Apple Music | `APPLE_MUSIC_TOKEN` (optional) | Leave it empty to auto-fetch. Set it only if auto-fetch breaks. |
 | Yandex Music | `YANDEX_TOKEN` | Follow the [LavaSrc guide](https://github.com/topi314/LavaSrc#yandex-music). The token lasts a year. Full catalogue only from CIS countries or with Plus. |
 
-Spotify and Apple Music links play through a matching track on YouTube (then Deezer). Deezer and Yandex play directly. Use spare accounts for the cookies and tokens; they give access to the account. `COUNTRY_CODE` sets the region for Spotify and Apple Music.
+Spotify and Apple Music links play through a matching track on YouTube (then Deezer). With Spotify off (`SPOTIFY_ENABLED=false`), the bot still takes Spotify track, album, playlist and artist links: it reads the songs from Spotify's public embed page (up to 100) and plays each from YouTube Music, and a Spotify search goes to YouTube Music. Any search source that isn't set up falls back to YouTube Music the same way. Deezer and Yandex play directly. Use spare accounts for the cookies and tokens; they give access to the account. `COUNTRY_CODE` sets the region for Spotify and Apple Music.
 
 ## Commands
 
