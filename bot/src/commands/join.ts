@@ -39,3 +39,22 @@ export const join: Command = {
     return i.reply(`Moved to <#${target.id}>.`);
   },
 };
+
+export const leave: Command = {
+  data: slash("leave", "Disconnect me from voice and clear the queue"),
+
+  async run(i) {
+    const player = lavalink.getPlayer(i.guildId);
+    if (!player) throw new UserError("I'm not in a voice channel.");
+    if (player.getData("quiz")) throw new UserError("A music quiz is running. Use `/quiz stop` first.");
+    const settings = await getGuildSettings(i.guildId);
+    const listening = listenerCount(player) - (i.member.voice.channelId === player.voiceChannelId ? 1 : 0);
+    if (settings.djRoleId && listening > 0 && !isDjMember(i.member, settings)) {
+      throw new UserError(`Only DJs can disconnect me while people are listening. Ask someone with <@&${settings.djRoleId}>.`);
+    }
+    const channelId = player.voiceChannelId;
+    await player.destroy("Left");
+    const note = settings.stay247 ? " 24/7 is still on, so I'll rejoin after a restart. Use `/247 enabled:false` to turn it off." : "";
+    return i.reply(`👋 Left${channelId ? ` <#${channelId}>` : ""}.${note}`);
+  },
+};
