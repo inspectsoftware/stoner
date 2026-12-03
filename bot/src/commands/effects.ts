@@ -95,4 +95,14 @@ export const eq: Command = {
   },
 };
 
-export const effects = [effect, speed, pitch, eq];
+export const reset: Command = {
+  data: slash("reset", "Turn off every effect, EQ, speed and pitch change"),
+  async run(i) {
+    const player = await controlFor(i);
+    await resetEffects(player);
+    await refreshCard(player);
+    return i.reply("🎚️ All effects off. Back to the normal sound.");
+  },
+};
+
+export const effects = [effect, speed, pitch, eq, reset];

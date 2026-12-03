@@ -39,7 +39,7 @@ Every command also works with the `.s` prefix: `.s play <song or link>`, `.s vol
 | --- | --- |
 | Play | `/play` (links or search with autocomplete; optional `source:` picks where to search), `/queue`, `/nowplaying`, `/lyrics`, `/history` |
 | Control | `/pause`, `/resume`, `/skip`, `/stop`, `/seek`, `/volume`, `/shuffle`, `/loop`, `/remove`, `/move`, `/clear` |
-| Effects | `/effect` (bassboost low–extreme, nightcore, vaporwave, slowed, 8d, karaoke, tremolo, vibrato, lowpass, reset), `/speed`, `/pitch`, `/eq preset`, `/eq band` |
+| Effects | `/effect` (bassboost low–extreme, nightcore, vaporwave, slowed, 8d, karaoke, tremolo, vibrato, lowpass, reset), `/speed`, `/pitch`, `/eq preset`, `/eq band`, `/reset` (all effects off) |
 | Radio | `/radio start [song]`, `/radio artist`, `/radio genre`, `/radio favourites`, `/radio stop`, `/radio fav add/remove/list` |
 | Playlists | `/playlist create/add/save/remove/play/show/list/delete`, each with `scope: mine` (default) or `server` |
 | Fun | `/quiz start [rounds] [genre] [playlist]`, `/quiz stop`, `/quiz leaderboard`, `/sleep in/after-track/cancel` |
