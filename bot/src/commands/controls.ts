@@ -64,6 +64,19 @@ export const seek: Command = {
   },
 };
 
+export const restart: Command = {
+  data: slash("restart", "Play the current track again from the start"),
+  async run(i) {
+    const player = await controlFor(i);
+    const track = currentTrackOf(player);
+    if (!track.info.isSeekable) throw new UserError("This track can't be restarted.");
+    await player.seek(0);
+    if (player.paused) await player.resume();
+    await refreshCard(player);
+    return i.reply(`⏮️ Restarted **${track.info.title}**.`);
+  },
+};
+
 export const volume: Command = {
   data: slash("volume", "Set the volume").addIntegerOption((o) =>
     o.setName("percent").setDescription(`0 to ${MAX_VOLUME}`).setMinValue(0).setMaxValue(MAX_VOLUME).setRequired(true),
@@ -181,4 +194,4 @@ export const queue: Command = {
   },
 };
 
-export const controls = [skip, pause, resume, stop, seek, volume, shuffle, loop, remove, move, clear, nowplaying, queue];
+export const controls = [skip, pause, resume, stop, seek, restart, volume, shuffle, loop, remove, move, clear, nowplaying, queue];
