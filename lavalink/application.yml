@@ -1,0 +1,109 @@
+server:
+  port: 2333
+  address: 0.0.0.0
+
+lavalink:
+  plugins:
+    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.2"
+      snapshot: false
+    - dependency: "com.github.topi314.lavasrc:lavasrc-plugin:4.8.3"
+      snapshot: false
+    - dependency: "com.github.topi314.lavalyrics:lavalyrics-plugin:1.1.0"
+      snapshot: false
+  server:
+    password: "${LAVALINK_PASSWORD}"
+    sources:
+      youtube: false
+      soundcloud: true
+      bandcamp: true
+      twitch: true
+      vimeo: true
+      http: false
+      local: false
+    filters:
+      volume: true
+      equalizer: true
+      karaoke: true
+      timescale: true
+      tremolo: true
+      vibrato: true
+      distortion: true
+      rotation: true
+      channelMix: true
+      lowPass: true
+    bufferDurationMs: 400
+    frameBufferDurationMs: 5000
+    youtubePlaylistLoadLimit: 6
+    playerUpdateInterval: 5
+    youtubeSearchEnabled: true
+    soundcloudSearchEnabled: true
+
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: true
+    allowDirectVideoIds: true
+    allowDirectPlaylistIds: true
+    clients:
+      - MUSIC
+      - ANDROID_VR
+      - WEB
+      - WEBEMBEDDED
+      - TV
+    oauth:
+      enabled: ${YOUTUBE_OAUTH_ENABLED:false}
+      refreshToken: "${YOUTUBE_REFRESH_TOKEN:}"
+  lavalyrics:
+    sources:
+      - spotify
+      - deezer
+      - yandexMusic
+      - youtube
+  lavasrc:
+    providers:
+      - "ytsearch:\"%ISRC%\""
+      - "ytsearch:%QUERY%"
+      - "dzisrc:%ISRC%"
+      - "dzsearch:%QUERY%"
+    sources:
+      spotify: ${SPOTIFY_ENABLED:false}
+      applemusic: ${APPLE_MUSIC_ENABLED:true}
+      deezer: ${DEEZER_ENABLED:false}
+      yandexmusic: ${YANDEX_ENABLED:false}
+    lyrics-sources:
+      spotify: ${SPOTIFY_ENABLED:false}
+      deezer: ${DEEZER_ENABLED:false}
+      yandexmusic: ${YANDEX_ENABLED:false}
+      youtube: true
+      lrcLib: true
+    youtube:
+      countryCode: "${COUNTRY_CODE:US}"
+      language: "en"
+    spotify:
+      clientId: "${SPOTIFY_CLIENT_ID:}"
+      clientSecret: "${SPOTIFY_CLIENT_SECRET:}"
+      spDc: "${SPOTIFY_SP_DC:}"
+      countryCode: "${COUNTRY_CODE:US}"
+      playlistLoadLimit: 6
+      albumLoadLimit: 6
+      resolveArtistsInSearch: false
+    applemusic:
+      countryCode: "${COUNTRY_CODE:US}"
+      mediaAPIToken: "${APPLE_MUSIC_TOKEN:}"
+      playlistLoadLimit: 6
+      albumLoadLimit: 6
+    deezer:
+      arl: "${DEEZER_ARL:}"
+      masterDecryptionKey: "${DEEZER_MASTER_KEY:}"
+      formats: ["FLAC", "MP3_320", "MP3_256", "MP3_128", "MP3_64", "AAC_64"]
+    yandexmusic:
+      accessToken: "${YANDEX_TOKEN:}"
+      playlistLoadLimit: 1
+      albumLoadLimit: 1
+      artistLoadLimit: 1
+
+logging:
+  level:
+    root: INFO
+    lavalink: INFO
+    dev.lavalink.youtube.http.YoutubeOauth2Handler: INFO
