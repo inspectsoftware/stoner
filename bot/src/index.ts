@@ -1,5 +1,5 @@
 import { Events, MessageFlags, REST, Routes, type Interaction } from "discord.js";
-import { client, lavalink } from "./client.js";
+import { client, lavalink, readsMessages } from "./client.js";
 import { commands, commandsByName } from "./commands/index.js";
 import { config } from "./config.js";
 import { connectStores } from "./db/index.js";
@@ -10,6 +10,7 @@ import { UserError } from "./player/guard.js";
 import { registerLifecycle } from "./player/lifecycle.js";
 import { restorePlayers, savePlayers } from "./player/persist.js";
 import { registerSleep } from "./player/sleep.js";
+import { handlePrefix, PREFIX } from "./prefix/message.js";
 import { registerRadio } from "./radio/feedback.js";
 
 async function route(i: Interaction) {
@@ -38,6 +39,7 @@ registerSleep();
 
 client.on(Events.Raw, (d) => lavalink.sendRawData(d));
 client.on(Events.InteractionCreate, (i) => route(i).catch((err) => reportError(i, err).catch(console.error)));
+client.on(Events.MessageCreate, (m) => void handlePrefix(m));
 
 lavalink.nodeManager.on("connect", (node) => console.log(`Lavalink node ${node.id} connected`));
 lavalink.nodeManager.on("error", (node, err) => console.error(`Lavalink node ${node.id} error`, err));
@@ -50,6 +52,7 @@ client.once(Events.ClientReady, async (ready) => {
     : Routes.applicationCommands(ready.user.id);
   await new REST().setToken(config.DISCORD_TOKEN).put(target, { body: commands.map((c) => c.data.toJSON()) });
   console.log(`Logged in as ${ready.user.tag}, ${commands.length} commands registered`);
+  if (!readsMessages) console.warn(`"${PREFIX}" commands are off: turn on Message Content Intent (Developer Portal → Bot) and restart.`);
 });
 
 async function shutdown() {

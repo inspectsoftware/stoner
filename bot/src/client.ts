@@ -1,4 +1,4 @@
-import { Client, GatewayIntentBits, type User } from "discord.js";
+import { ApplicationFlags, Client, GatewayIntentBits, REST, Routes, type User } from "discord.js";
 import { LavalinkManager, type QueueStoreManager, type StoredQueue } from "lavalink-client";
 import { config } from "./config.js";
 import { redis } from "./db/index.js";
@@ -8,8 +8,20 @@ export interface Requester {
   username: string;
 }
 
+const app = (await new REST()
+  .setToken(config.DISCORD_TOKEN)
+  .get(Routes.currentApplication())
+  .catch(() => null)) as { flags?: number } | null;
+
+export const readsMessages =
+  ((app?.flags ?? 0) & (ApplicationFlags.GatewayMessageContent | ApplicationFlags.GatewayMessageContentLimited)) !== 0;
+
 export const client = new Client({
-  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates],
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildVoiceStates,
+    ...(readsMessages ? [GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] : []),
+  ],
 });
 
 const queueKey = (guildId: string) => `queue:${guildId}`;

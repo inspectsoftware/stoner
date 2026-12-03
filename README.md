@@ -33,6 +33,8 @@ Spotify and Apple Music links play through a matching track on YouTube (then Dee
 
 ## Commands
 
+Every command also works with the `.s` prefix: `.s play <song or link>`, `.s volume 80`, `.s playlist remove "road trip" 3`. Arguments go in the slash command's order. The last text argument takes the rest of the line, and you can name any argument (`source:deezer`, `genre:"2000s pop"`). `.s` alone lists the commands. The prefix needs **Message Content Intent** turned on in the Developer Portal (Bot tab); without it the bot runs with slash commands only.
+
 | Area | Commands |
 | --- | --- |
 | Play | `/play` (links or search with autocomplete; optional `source:` picks where to search), `/queue`, `/nowplaying`, `/lyrics`, `/history` |
