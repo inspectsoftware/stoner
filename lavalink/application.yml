@@ -4,8 +4,8 @@ server:
 
 lavalink:
   plugins:
-    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.2"
-      snapshot: false
+    - dependency: "dev.lavalink.youtube:youtube-plugin:e41dd95f8bd134b51e75080fb28cc805fecb431a"
+      snapshot: true
     - dependency: "com.github.topi314.lavasrc:lavasrc-plugin:4.8.3"
       snapshot: false
     - dependency: "com.github.topi314.lavalyrics:lavalyrics-plugin:1.1.0"
@@ -50,6 +50,9 @@ plugins:
       - WEB
       - WEBEMBEDDED
       - TV
+      - IOS
+      - ANDROID_MUSIC
+      - MWEB
     oauth:
       enabled: ${YOUTUBE_OAUTH_ENABLED:false}
       refreshToken: "${YOUTUBE_REFRESH_TOKEN:}"
