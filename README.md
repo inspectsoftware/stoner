@@ -13,6 +13,7 @@ Built on [Lavalink v4](https://github.com/lavalink-devs/Lavalink) with [youtube-
 - **Status:** the bot's Discord profile shows the song it is playing.
 - **Effects:** bassboost (4 levels), nightcore, vaporwave, slowed, 8D, karaoke, tremolo, vibrato, low pass, speed, pitch, and an equalizer with presets.
 - **Radio:** starts from a song, an artist or a genre and keeps the queue going; 👍 / 👎 and early skips steer it.
+- **Autoplay:** plays similar songs when the queue runs out.
 - **Extras:** live synced lyrics, saved playlists (per user and per server), a guess-the-song quiz, a sleep timer, play history and 24/7 mode.
 - **Server controls:** an optional DJ role and vote skip.
 - **Two ways in:** slash commands, or the `.s` prefix (`.s play <song>`).

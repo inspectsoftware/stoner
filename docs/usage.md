@@ -136,7 +136,7 @@ Radio keeps the queue going with similar songs.
 | `/radio artist <name>` | Around an artist |
 | `/radio genre <name>` | For a genre, such as `lofi` or `synthwave` |
 | `/radio favourites` | From one of your favourites, picked at random |
-| `/radio stop` | Turns radio off; queued tracks stay |
+| `/radio stop` | Turns off radio and [autoplay](#autoplay); queued tracks stay |
 | `/radio fav add <kind> <name>`, `/radio fav remove <kind> <name>`, `/radio fav list` | Manages your favourite artists and genres |
 
 When the queue runs out, radio adds 5 more tracks similar to something that played recently. It looks for them in this order: the source's own recommendations (Deezer, Yandex, Spotify mixes), then Spotify by ISRC, then the YouTube mix for the track. Artist and genre radio also mix in search results for that artist or genre, so they don't drift.
@@ -148,6 +148,12 @@ It learns per server:
 - Your favourite artists get a boost when you started the radio.
 
 It skips anything played in the last 50 tracks, livestreams, clips under a minute and mixes over 12 minutes, and plays at most 2 songs by one artist per batch.
+
+### Autoplay
+
+When the queue runs out and radio is off, the bot keeps going by itself: it picks a random one of the 5 best matches for what played recently, one song at a time. Anything you queue plays right after the current song. Likes, skips and the limits above count here too.
+
+Autoplay is on by default. `/radio stop` turns it off until the bot leaves the channel or someone starts a radio. It also stops when nobody is listening, when it finds nothing similar, or when 3 songs in a row fail to load.
 
 ## Playlists
 
@@ -183,7 +189,7 @@ By default everyone in the bot's voice channel can control playback. Once `/sett
 - pause, resume, stop, seek, restart, loop and change the volume
 - shuffle, move, remove and clear the queue
 - change effects
-- set the sleep timer and stop radio
+- set the sleep timer and stop radio or autoplay
 - move or disconnect the bot while others listen
 
 Anyone alone with the bot counts as a DJ.
@@ -194,6 +200,6 @@ DJs and whoever queued a track skip at once. With `/settings voteskip enabled:tr
 
 - When the last person leaves the voice channel, the bot says so and leaves too.
 - When nobody has been in its channel for a minute.
-- 3 minutes after the queue ends.
+- 3 minutes after the music ends. With [autoplay](#autoplay) on, that only happens when it finds nothing to play.
 
 With `/247` on it stays in all these cases.

@@ -60,6 +60,7 @@ export const lavalink = new LavalinkManager({
   autoSkip: true,
   playerOptions: {
     defaultSearchPlatform: "ytmsearch",
+    minAutoPlayMs: 0,
     onDisconnect: { autoReconnect: true, destroyPlayer: false },
     requesterTransformer: (user): Requester => ({ id: (user as User).id, username: (user as User).username }),
   },

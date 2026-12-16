@@ -60,7 +60,7 @@ async function run(i: ChatInputCommandInteraction<"cached">) {
     const player = await controlFor(i);
     stopRadio(player);
     await refreshCard(player);
-    return i.reply("📻 Radio off. Tracks already queued stay in the queue.");
+    return i.reply("📻 Radio and autoplay off. The music stops when the queue ends.");
   }
 
   voiceChannelFor(i);
@@ -116,7 +116,7 @@ export const radio: Command = {
         .addStringOption((o) => o.setName("name").setDescription("For example lofi, phonk, synthwave").setRequired(true)),
     )
     .addSubcommand((s) => s.setName("favourites").setDescription("Radio from one of your favourite artists or genres"))
-    .addSubcommand((s) => s.setName("stop").setDescription("Turn radio off"))
+    .addSubcommand((s) => s.setName("stop").setDescription("Turn off radio and autoplay of similar songs"))
     .addSubcommandGroup((g) =>
       g
         .setName("fav")

@@ -16,6 +16,7 @@ interface SavedPlayer {
   repeatMode: RepeatMode;
   paused: boolean;
   radio?: RadioState;
+  autoplayOff?: boolean;
 }
 
 export async function savePlayers() {
@@ -35,6 +36,7 @@ export async function savePlayers() {
               repeatMode: p.repeatMode,
               paused: p.paused,
               radio: p.getData<RadioState | undefined>("radio"),
+              autoplayOff: p.getData<boolean | undefined>("autoplayOff"),
             } satisfies SavedPlayer),
           ],
         ]
@@ -62,6 +64,7 @@ async function restoreOne(saved: SavedPlayer) {
   await player.queue.utils.sync(true, false);
   await player.setRepeatMode(saved.repeatMode);
   if (saved.radio) player.setData("radio", saved.radio);
+  if (saved.autoplayOff) player.setData("autoplayOff", true);
   if (player.queue.current) {
     await player.play({ clientTrack: player.queue.current, position: saved.position, paused: saved.paused });
   }

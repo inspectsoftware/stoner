@@ -3,14 +3,13 @@ import type { Player } from "lavalink-client";
 import { requestSkip } from "../player/actions.js";
 import { controlFor, currentTrackOf, playerFor } from "../player/guard.js";
 import { card, MAX_VOLUME, NEXT_LOOP, VOLUME_STEP } from "../player/nowPlaying.js";
-import { radioOf } from "../radio/radio.js";
 import { firstVote, recordSignal } from "../radio/store.js";
 
 async function vote(i: ButtonInteraction<"cached">, player: Player, signal: "like" | "dislike") {
   const track = currentTrackOf(player);
   const first = await firstVote(i.guildId, i.user.id, track);
   if (first) await recordSignal(i.guildId, track, signal);
-  const effect = radioOf(player) ? (signal === "like" ? " Radio will play more like this." : " Radio will play less like this.") : "";
+  const effect = player.getData("autoplayOff") ? "" : ` I'll pick ${signal === "like" ? "more" : "less"} like this when the queue runs out.`;
   const content = first ? `${signal === "like" ? "👍 Liked" : "👎 Disliked"} **${track.info.title}**.${effect}` : "You already rated this track.";
   return i.reply({ content, flags: MessageFlags.Ephemeral });
 }

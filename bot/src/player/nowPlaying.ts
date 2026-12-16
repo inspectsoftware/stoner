@@ -24,6 +24,8 @@ export function card(player: Player) {
   const { title, author, uri, artworkUrl, duration, isStream, sourceName } = track.info;
   const requester = track.requester as Requester | undefined;
   const effects = activeEffects(player.filterManager, eqLabelOf(player));
+  const upcoming = player.queue.tracks.length;
+  const autoplayNext = !upcoming && player.repeatMode === "off" && !player.getData("autoplayOff");
   const timeline = isStream
     ? "🔴 LIVE"
     : `${progressBar(player.position, duration)} \`${formatMs(player.position)} / ${formatMs(duration)}\``;
@@ -40,7 +42,7 @@ export function card(player: Player) {
       { name: "Source", value: sourceLabel(sourceName), inline: true },
       { name: "Loop", value: player.repeatMode, inline: true },
       { name: "Volume", value: `${player.volume}%`, inline: true },
-      { name: "Up next", value: `${player.queue.tracks.length} track(s)`, inline: true },
+      { name: "Up next", value: autoplayNext ? "Similar songs" : `${upcoming} track(s)`, inline: true },
     );
   if (effects.length) embed.addFields({ name: "Effects", value: effects.join(", "), inline: true });
   const radio = player.getData<RadioState | undefined>("radio");

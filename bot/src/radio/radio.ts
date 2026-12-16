@@ -1,6 +1,8 @@
 import type { Player, Track } from "lavalink-client";
-import type { Requester } from "../client.js";
+import { lavalink, type Requester } from "../client.js";
+import { listenerCount } from "../player/guard.js";
 import { search } from "../player/session.js";
+import { shuffled } from "../util/shuffle.js";
 import { recommendationQueries, youtubeMix, type Query } from "./queries.js";
 import { pickSeed, rankCandidates, trackKey } from "./scoring.js";
 import { favouriteArtists, loadScores } from "./store.js";
@@ -38,10 +40,7 @@ function anchorQuery(state: RadioState): Query | null {
   return null;
 }
 
-export async function refillRadio(player: Player, lastTrack?: Track | null): Promise<number> {
-  const state = radioOf(player);
-  if (!state) return 0;
-
+async function findSimilar(player: Player, state: RadioState, lastTrack?: Track | null): Promise<Track[]> {
   const recent = [lastTrack, player.queue.current, ...player.queue.previous]
     .filter((t): t is Track => !!t)
     .slice(0, SEED_WINDOW);
@@ -53,17 +52,33 @@ export async function refillRadio(player: Player, lastTrack?: Track | null): Pro
   ]);
   const pool = [...recommended, ...anchored];
 
-  const picks = rankCandidates(pool, await loadScores(player.guildId, pool), {
+  return rankCandidates(pool, await loadScores(player.guildId, pool), {
     exclude: new Set([...recent, ...player.queue.previous, ...player.queue.tracks].map(trackKey)),
     favouriteArtists: await favouriteArtists(state.startedBy.id),
     limit: BATCH_SIZE,
   });
+}
+
+export async function refillRadio(player: Player, lastTrack?: Track | null): Promise<number> {
+  const state = radioOf(player);
+  if (!state) return 0;
+  const picks = await findSimilar(player, state, lastTrack);
   if (picks.length) await player.queue.add(picks);
   return picks.length;
 }
 
+export async function autoplaySimilar(player: Player, lastTrack: Track) {
+  if (player.getData("autoplayOff") || listenerCount(player) === 0) return;
+  const state: RadioState = { kind: "track", label: lastTrack.info.title, startedBy: lastTrack.requester as Requester };
+  const [pick] = shuffled(await findSimilar(player, state, lastTrack));
+  const queuedMeanwhile = player.queue.current || player.queue.tracks.length;
+  const switchedOff = radioOf(player) || player.getData("autoplayOff") || lavalink.getPlayer(player.guildId) !== player;
+  if (pick && !queuedMeanwhile && !switchedOff) await player.queue.add(pick);
+}
+
 export async function startRadio(player: Player, state: RadioState, seed: Track | null) {
   player.setData("radio", state);
+  player.deleteData("autoplayOff");
   if (seed) await player.queue.add(seed, player.queue.current ? 0 : undefined);
   const added = await refillRadio(player, seed ?? player.queue.current);
   if (!player.playing && !player.paused && player.queue.tracks.length) await player.play();
@@ -72,4 +87,5 @@ export async function startRadio(player: Player, state: RadioState, seed: Track 
 
 export function stopRadio(player: Player) {
   player.deleteData("radio");
+  player.setData("autoplayOff", true);
 }
