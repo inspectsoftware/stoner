@@ -30,3 +30,8 @@ export const sourceLabel = (name: string | undefined): string => (name && SOURCE
 export function disabledSourceOf(err: unknown): string | null {
   return /has not '([^']+)' enabled/.exec(String(err))?.[1] ?? null;
 }
+
+const YOUTUBE_VIDEO =
+  /^https?:\/\/(?:(?:www\.|m\.|music\.)?youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/)|youtu\.be\/)([\w-]{11})(?![\w-])/i;
+
+export const youtubeVideoId = (query: string): string | null => YOUTUBE_VIDEO.exec(query.trim())?.[1] ?? null;

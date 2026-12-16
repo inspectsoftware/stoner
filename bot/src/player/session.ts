@@ -1,7 +1,8 @@
 import type { ChatInputCommandInteraction } from "discord.js";
 import type { LavalinkNode, SearchPlatform, SearchResult, Track } from "lavalink-client";
 import { lavalink } from "../client.js";
-import { disabledSourceOf } from "../util/sources.js";
+import { youtubeMix } from "../radio/queries.js";
+import { disabledSourceOf, youtubeVideoId } from "../util/sources.js";
 import { fetchSpotify, spotifyLink, type SpotifyLink } from "../util/spotify.js";
 import { UserError } from "./guard.js";
 import { createPlayer } from "./persist.js";
@@ -17,13 +18,21 @@ export async function search(query: string, source: SearchPlatform | undefined, 
   const spotify = spotifyLink(query);
   if (spotify && !node.info?.sourceManagers?.includes("spotify")) return spotifyViaYoutube(node, spotify, requester);
   try {
-    return await node.search(source ? { query, source } : { query }, requester);
+    const result = await node.search(source ? { query, source } : { query }, requester);
+    const videoId = result.loadType === "error" ? youtubeVideoId(query) : null;
+    return (videoId && (await videoViaMix(node, videoId, requester))) || result;
   } catch (err) {
     const disabled = disabledSourceOf(err);
     if (disabled && !isUrl(query)) return node.search({ query, source: "ytmsearch" }, requester);
     if (disabled) throw new UserError(`${disabled} links aren't supported on this bot.`);
     throw err;
   }
+}
+
+async function videoViaMix(node: LavalinkNode, videoId: string, requester: unknown): Promise<SearchResult | null> {
+  const mix = await node.search(youtubeMix(videoId), requester).catch(() => null);
+  const track = mix?.tracks.find((t) => t.info.identifier === videoId);
+  return track ? { loadType: "track", exception: null, pluginInfo: {}, playlist: null, tracks: [track as Track] } : null;
 }
 
 async function spotifyViaYoutube(node: LavalinkNode, link: SpotifyLink, requester: unknown): Promise<SearchResult> {
