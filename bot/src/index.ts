@@ -8,6 +8,7 @@ import { showAnswerModal, submitGuess } from "./interactions/quiz.js";
 import { registerLyrics } from "./lyrics/live.js";
 import { UserError } from "./player/guard.js";
 import { registerLifecycle } from "./player/lifecycle.js";
+import { registerNickname } from "./player/nickname.js";
 import { restorePlayers, resyncPlayers, savePlayers } from "./player/persist.js";
 import { registerPresence } from "./player/presence.js";
 import { registerSleep } from "./player/sleep.js";
@@ -38,6 +39,7 @@ registerRadio();
 registerLyrics();
 registerSleep();
 registerPresence();
+registerNickname();
 
 client.on(Events.Raw, (d) => lavalink.sendRawData(d));
 client.on(Events.InteractionCreate, (i) => route(i).catch((err) => reportError(i, err).catch(console.error)));

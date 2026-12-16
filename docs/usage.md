@@ -5,7 +5,7 @@ Join a voice channel and run `/play` with a song name or a link. The bot joins y
 - [Commands](#commands)
 - [Prefix commands](#prefix-commands)
 - [Now-playing card](#now-playing-card)
-- [Bot status](#bot-status)
+- [Bot status and nickname](#bot-status-and-nickname)
 - [Effects](#effects)
 - [Radio](#radio)
 - [Playlists](#playlists)
@@ -107,11 +107,13 @@ The bot posts a card in the text channel for each track, with the cover art, art
 | 👍 / 👎 | Rate the track; this steers [radio](#radio) |
 | 🔉 / 🔊 | Volume down or up by 10 |
 
-## Bot status
+## Bot status and nickname
 
 While a song plays, the bot's profile shows **Listening to** the song and its artist. The status follows within about 5 seconds and clears when the music is paused or stops. Quiz songs never appear in it.
 
 A Discord bot has one status for all its servers. If music plays in more than one server, it shows "music in 3 servers" instead of a song. With only one server playing, people in the bot's other servers can see that song.
+
+The bot also renames itself to the song, so people outside the voice channel can see what is playing. Each server sees its own song. Titles are cut to Discord's limit of 32 characters. The old nickname comes back when the music is paused or stops, and quiz songs never appear. Each change adds an entry to the server's audit log.
 
 ## Effects
 

@@ -68,11 +68,11 @@ With Spotify off, the bot still takes Spotify links: it reads the songs from Spo
 
 ## Discord permissions
 
-The invite link in the quick start asks for View Channels, Send Messages, Embed Links, Connect and Speak. If a channel overrides these for the bot's role, allow them there too.
+The invite link in the quick start asks for View Channels, Send Messages, Embed Links, Connect, Speak and Change Nickname. If a channel overrides these for the bot's role, allow them there too.
 
 The `.s` prefix needs **Message Content Intent** (Developer Portal → your application → Bot). Without it the bot runs on slash commands only.
 
-The bot's status shows the song it is playing to everyone who shares a server with it. [Bot status](usage.md#bot-status) explains what it shows when several servers play music.
+The bot's status shows the song it is playing to everyone who shares a server with it. [Bot status and nickname](usage.md#bot-status-and-nickname) explains what it shows when several servers play music. Without Change Nickname, the bot keeps its name and everything else works.
 
 ## Update
 
