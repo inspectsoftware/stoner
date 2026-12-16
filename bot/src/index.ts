@@ -6,6 +6,7 @@ import { connectStores } from "./db/index.js";
 import { handleCardButton } from "./interactions/cardButtons.js";
 import { showAnswerModal, submitGuess } from "./interactions/quiz.js";
 import { registerLyrics } from "./lyrics/live.js";
+import { registerBanner } from "./player/banner.js";
 import { UserError } from "./player/guard.js";
 import { registerLifecycle } from "./player/lifecycle.js";
 import { restorePlayers, resyncPlayers, savePlayers } from "./player/persist.js";
@@ -38,6 +39,7 @@ registerRadio();
 registerLyrics();
 registerSleep();
 registerPresence();
+registerBanner();
 
 client.on(Events.Raw, (d) => lavalink.sendRawData(d));
 client.on(Events.InteractionCreate, (i) => route(i).catch((err) => reportError(i, err).catch(console.error)));

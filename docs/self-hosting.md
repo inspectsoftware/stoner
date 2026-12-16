@@ -72,7 +72,7 @@ The invite link in the quick start asks for View Channels, Send Messages, Embed 
 
 The `.s` prefix needs **Message Content Intent** (Developer Portal → your application → Bot). Without it the bot runs on slash commands only.
 
-The bot's status shows the song it is playing to everyone who shares a server with it. [Bot status](usage.md#bot-status) explains what it shows when several servers play music.
+The bot's status shows the song it is playing to everyone who shares a server with it. [Bot status and banner](usage.md#bot-status-and-banner) explains what it shows when several servers play music. The bot also changes its own banner in each server to the cover art; this needs no extra permission.
 
 ## Update
 
