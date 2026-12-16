@@ -9,6 +9,7 @@ import { registerLyrics } from "./lyrics/live.js";
 import { UserError } from "./player/guard.js";
 import { registerLifecycle } from "./player/lifecycle.js";
 import { restorePlayers, resyncPlayers, savePlayers } from "./player/persist.js";
+import { registerPresence } from "./player/presence.js";
 import { registerSleep } from "./player/sleep.js";
 import { handlePrefix, PREFIX } from "./prefix/message.js";
 import { registerRadio } from "./radio/feedback.js";
@@ -36,6 +37,7 @@ registerLifecycle();
 registerRadio();
 registerLyrics();
 registerSleep();
+registerPresence();
 
 client.on(Events.Raw, (d) => lavalink.sendRawData(d));
 client.on(Events.InteractionCreate, (i) => route(i).catch((err) => reportError(i, err).catch(console.error)));
