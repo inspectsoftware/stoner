@@ -1,3 +1,4 @@
+import { queuedPlaylistCard, queuedTrackCard } from "../player/queuedCard.js";
 import { joinVoice, search, voiceChannelFor } from "../player/session.js";
 import { SEARCH_SOURCES, searchPlatformOf } from "../util/sources.js";
 import { slash, type Command } from "./types.js";
@@ -35,12 +36,13 @@ export const play: Command = {
     if (!first) return i.editReply(result.exception?.message ? `Couldn't load that: ${result.exception.message}` : "No results found.");
 
     const player = await joinVoice(i, voice.id);
+    const startsNow = !player.playing && !player.paused;
     if (result.loadType === "playlist") {
       await player.queue.add(result.tracks);
-      await i.editReply(`Queued **${result.tracks.length}** tracks from **${result.playlist?.name ?? "playlist"}**.`);
+      await i.editReply({ embeds: [queuedPlaylistCard(result.playlist, result.tracks, i.user.id)] });
     } else {
       await player.queue.add(first);
-      await i.editReply(`Queued **${first.info.title}** by ${first.info.author}.`);
+      await i.editReply({ embeds: [queuedTrackCard(first, startsNow ? 0 : player.queue.tracks.length, i.user.id)] });
     }
 
     if (!player.playing && !player.paused) await player.play();

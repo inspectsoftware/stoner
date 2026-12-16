@@ -2,6 +2,7 @@ import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, type Messag
 import type { Player, RepeatMode } from "lavalink-client";
 import { client, type Requester } from "../client.js";
 import type { RadioState } from "../radio/radio.js";
+import { sourceLabel } from "../util/sources.js";
 import { formatMs, progressBar } from "../util/time.js";
 import { activeEffects, eqLabelOf } from "./filters.js";
 
@@ -20,7 +21,7 @@ export function card(player: Player) {
       components: [],
     };
   }
-  const { title, author, uri, artworkUrl, duration, isStream } = track.info;
+  const { title, author, uri, artworkUrl, duration, isStream, sourceName } = track.info;
   const requester = track.requester as Requester | undefined;
   const effects = activeEffects(player.filterManager, eqLabelOf(player));
   const timeline = isStream
@@ -36,6 +37,7 @@ export function card(player: Player) {
     .setDescription(`${author}\n\n${timeline}`)
     .addFields(
       { name: "Requested by", value: requester ? `<@${requester.id}>` : "—", inline: true },
+      { name: "Source", value: sourceLabel(sourceName), inline: true },
       { name: "Loop", value: player.repeatMode, inline: true },
       { name: "Volume", value: `${player.volume}%`, inline: true },
       { name: "Up next", value: `${player.queue.tracks.length} track(s)`, inline: true },

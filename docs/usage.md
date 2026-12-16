@@ -22,7 +22,7 @@ Join a voice channel and run `/play` with a song name or a link. The bot joins y
 
 | Command | What it does |
 | --- | --- |
-| `/play <query> [source]` | Plays a link or a search, or adds it to the queue. Suggestions appear as you type. Searches use YouTube Music unless you pick a `source`; links pick their own. |
+| `/play <query> [source]` | Plays a link or a search, or adds it to the queue. Suggestions appear as you type. Searches use YouTube Music unless you pick a `source`; links pick their own. The reply shows the cover art, length, source and place in the queue. |
 | `/queue [page]` | Shows the queue, 10 tracks a page |
 | `/nowplaying` | Posts a fresh now-playing card |
 | `/lyrics [live]` | Shows [lyrics](#lyrics) for the current track |
@@ -95,7 +95,7 @@ If `.s` does nothing, the bot's owner has to turn on [Message Content Intent](se
 
 ## Now-playing card
 
-The bot posts a card in the text channel for each track and keeps its progress up to date.
+The bot posts a card in the text channel for each track, with the cover art, artist, source and who asked for it, and keeps its progress up to date.
 
 | Button | Action |
 | --- | --- |
