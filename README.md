@@ -10,7 +10,7 @@ Built on [Lavalink v4](https://github.com/lavalink-devs/Lavalink) with [youtube-
 
 - **Sources:** YouTube and YouTube Music; Spotify links (track, album, playlist, artist) even without Spotify keys; Apple Music, Deezer and Yandex Music. SoundCloud is [broken for now](docs/self-hosting.md#music-sources).
 - **Player:** queue, skip, seek, restart, volume, shuffle, loop track/queue, move or remove tracks, and a now-playing card with buttons.
-- **Status:** the bot's Discord profile shows the song it is playing, with the cover art as its banner.
+- **Status:** the bot's Discord profile shows the song it is playing.
 - **Effects:** bassboost (4 levels), nightcore, vaporwave, slowed, 8D, karaoke, tremolo, vibrato, low pass, speed, pitch, and an equalizer with presets.
 - **Radio:** starts from a song, an artist or a genre and keeps the queue going; 👍 / 👎 and early skips steer it.
 - **Extras:** live synced lyrics, saved playlists (per user and per server), a guess-the-song quiz, a sleep timer, play history and 24/7 mode.
@@ -76,7 +76,7 @@ npm run db:generate    # after changing src/db/schema.ts
 | `commands/` | One file per command or group; `index.ts` lists them all |
 | `prefix/` | Turns `.s` messages into the same command calls |
 | `interactions/` | Card buttons and quiz answers |
-| `player/` | Queue, voice, now-playing card, status and banner, effects, saving and restoring players |
+| `player/` | Queue, voice, now-playing card, status, effects, saving and restoring players |
 | `radio/`, `quiz/`, `lyrics/`, `playlists/` | One feature each |
 | `db/` | Postgres schema and the Redis connection |
 
