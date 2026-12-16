@@ -1,4 +1,10 @@
-import type { ChatInputCommandInteraction, Message, MessageCreateOptions, MessageEditOptions } from "discord.js";
+import {
+  PermissionsBitField,
+  type ChatInputCommandInteraction,
+  type Message,
+  type MessageCreateOptions,
+  type MessageEditOptions,
+} from "discord.js";
 import { commandsByName } from "../commands/index.js";
 import { UserError } from "../player/guard.js";
 import { ArgError, bind, tokenize, type Bound, type CommandShape, type OptionValue } from "./args.js";
@@ -92,7 +98,12 @@ export async function handlePrefix(message: Message) {
       await message.reply({ content: `Commands: ${names}\nExample: \`${PREFIX} play <song or link>\``, allowedMentions: { repliedUser: false } });
       return;
     }
-    const bound = bind(PREFIX, command.data.toJSON() as unknown as CommandShape, rest);
+    const data = command.data.toJSON();
+    const required = new PermissionsBitField(BigInt(data.default_member_permissions ?? 0));
+    if (!message.member.permissions.has(required)) {
+      throw new UserError(`You don't have permission to use \`${PREFIX} ${data.name}\`.`);
+    }
+    const bound = bind(PREFIX, data as unknown as CommandShape, rest);
     await command.run(asInteraction(message, bound));
   } catch (err) {
     if (!(err instanceof UserError || err instanceof ArgError)) console.error(err);
