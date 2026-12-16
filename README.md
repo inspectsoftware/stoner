@@ -10,7 +10,7 @@ Built on [Lavalink v4](https://github.com/lavalink-devs/Lavalink) with [youtube-
 
 - **Sources:** YouTube and YouTube Music; Spotify links (track, album, playlist, artist) even without Spotify keys; Apple Music, Deezer and Yandex Music. SoundCloud is [broken for now](docs/self-hosting.md#music-sources).
 - **Player:** queue, skip, seek, restart, volume, shuffle, loop track/queue, move or remove tracks, and a now-playing card with buttons.
-- **Status:** the bot's Discord profile shows the song it is playing, and its nickname in each server changes to that song.
+- **Status:** the bot's Discord profile shows the song it is playing, and its nickname in each server changes to that song and artist.
 - **Effects:** bassboost (4 levels), nightcore, vaporwave, slowed, 8D, karaoke, tremolo, vibrato, low pass, speed, pitch, and an equalizer with presets.
 - **Radio:** starts from a song, an artist or a genre and keeps the queue going; 👍 / 👎 and early skips steer it.
 - **Autoplay:** plays similar songs when the queue runs out.

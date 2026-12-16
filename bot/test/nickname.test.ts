@@ -19,7 +19,7 @@ const song = (title: string, { paused = false, quiz = false } = {}) => ({
   playing: true,
   paused,
   getData: () => quiz,
-  queue: { current: { info: { title } } },
+  queue: { current: { info: { title, author: "" } } },
 });
 
 async function start(nickname: string | null, allowed = true) {
@@ -91,7 +91,22 @@ it("tries a refused song name only once", async () => {
 
 it("fits long titles into Discord's 32 characters without splitting an emoji", async () => {
   const { nicknameFor } = await import("../src/player/nickname.js");
-  expect(nicknameFor("a".repeat(32))).toBe("a".repeat(32));
-  expect(nicknameFor("a".repeat(33))).toBe(`${"a".repeat(31)}…`);
-  expect(nicknameFor(`${"a".repeat(30)}🎵🎵`)).toBe(`${"a".repeat(30)}…`);
+  const titleOnly = (title: string) => nicknameFor({ title, author: "" });
+  expect(titleOnly("a".repeat(32))).toBe("a".repeat(32));
+  expect(titleOnly("a".repeat(33))).toBe(`${"a".repeat(31)}…`);
+  expect(titleOnly(`${"a".repeat(30)}🎵🎵`)).toBe(`${"a".repeat(30)}…`);
+});
+
+it.each([
+  ["Headlock", "Imogen Heap", "Headlock - Imogen Heap"],
+  ["Headlock", "Imogen Heap - Topic", "Headlock - Imogen Heap"],
+  ["【Ado】橙ゲノム 歌いました", "Ado", "【Ado】橙ゲノム 歌いました"],
+  ["Somebody That I Used To Know", "Gotye", "Somebody That I Used To… - Gotye"],
+  ["Hi", "King Gizzard & The Lizard Wizard", "Hi - King Gizzard & The Lizard…"],
+  ["A Very Long Song Title Here", "King Gizzard & The Lizard Wizard", "A Very Long Son… - King Gizzard…"],
+])("names %s by %s as %s", async (title, author, expected) => {
+  const { nicknameFor } = await import("../src/player/nickname.js");
+  const name = nicknameFor({ title, author });
+  expect(name).toBe(expected);
+  expect(name.length).toBeLessThanOrEqual(32);
 });

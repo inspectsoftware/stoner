@@ -113,7 +113,7 @@ While a song plays, the bot's profile shows **Listening to** the song and its ar
 
 A Discord bot has one status for all its servers. If music plays in more than one server, it shows "music in 3 servers" instead of a song. With only one server playing, people in the bot's other servers can see that song.
 
-The bot also renames itself to the song, so people outside the voice channel can see what is playing. Each server sees its own song. Titles are cut to Discord's limit of 32 characters. The old nickname comes back when the music is paused or stops, and quiz songs never appear. Each change adds an entry to the server's audit log.
+The bot also renames itself to the song and its artist, so people outside the voice channel can see what is playing. Each server sees its own song. Long names are cut to Discord's limit of 32 characters, and the artist is left out when the title already has it. The old nickname comes back when the music is paused or stops, and quiz songs never appear. Each change adds an entry to the server's audit log.
 
 ## Effects
 
